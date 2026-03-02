@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Plato del Bien Comer Interactivo</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#f4f4f4;
+}
+
+.container{
+    position:relative;
+    display:inline-block;
+}
+
+img{
+    width:500px;
+    max-width:100%;
+}
+
+.area{
+    position:absolute;
+    cursor:pointer;
+}
+
+.info{
+    margin-top:20px;
+    padding:20px;
+    width:70%;
+    margin-left:auto;
+    margin-right:auto;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+    min-height:120px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Plato del Bien Comer</h1>
+<p>Haz clic en cada sección para conocer su función en la alimentación.</p>
+
+<div class="container">
+    <img src="plato.png" alt="Plato del Bien Comer">
+
+    <!-- Verduras y Frutas -->
+    <div class="area" style="top:40px; left:150px; width:200px; height:150px;"
+        onclick="mostrarInfo('verduras')"></div>
+
+    <!-- Cereales -->
+    <div class="area" style="top:220px; left:50px; width:200px; height:200px;"
+        onclick="mostrarInfo('cereales')"></div>
+
+    <!-- Leguminosas y Origen Animal -->
+    <div class="area" style="top:220px; left:250px; width:200px; height:200px;"
+        onclick="mostrarInfo('proteinas')"></div>
+</div>
+
+<div class="info" id="info">
+Selecciona una parte del plato para ver la información.
+</div>
+
+<script>
+function mostrarInfo(seccion){
+    let texto = "";
+
+    if(seccion === "verduras"){
+        texto = "<h2>Verduras y Frutas</h2>" +
+        "<p>Este grupo aporta vitaminas, minerales, fibra y antioxidantes. " +
+        "Ayudan a fortalecer el sistema inmunológico, mejorar la digestión y prevenir enfermedades. " +
+        "La fibra regula el tránsito intestinal y controla los niveles de azúcar en la sangre. " +
+        "Se recomienda consumirlas en mayor cantidad porque son esenciales para el buen funcionamiento del organismo.</p>";
+    }
+
+    if(seccion === "cereales"){
+        texto = "<h2>Cereales</h2>" +
+        "<p>Los cereales como arroz, maíz, avena y pan proporcionan energía porque contienen carbohidratos. " +
+        "Son la principal fuente de combustible del cuerpo y permiten realizar actividades diarias. " +
+        "Los cereales integrales también aportan fibra que mejora la digestión y ayuda a mantener un peso saludable.</p>";
+    }
+
+    if(seccion === "proteinas"){
+        texto = "<h2>Leguminosas y Alimentos de Origen Animal</h2>" +
+        "<p>Este grupo aporta proteínas necesarias para formar y reparar tejidos del cuerpo. " +
+        "Las leguminosas como frijoles y lentejas también contienen fibra y minerales. " +
+        "Los alimentos de origen animal como carne, pescado, huevo y leche aportan hierro y calcio, importantes para músculos y huesos fuertes. " +
+        "Se recomienda consumirlos en porciones adecuadas para mantener una dieta equilibrada.</p>";
+    }
+
+    document.getElementById("info").innerHTML = texto;
+}
+</script>
+
+</body>
+</html>
